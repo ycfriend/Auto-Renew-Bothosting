@@ -33,8 +33,9 @@ jobs:
           NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
           $ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-          Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/0ba5bc1d44bea5e4ff6ab80b8b1a7be5/raw/setup_proxy.ps1" -OutFile "setup_proxy.ps1"
-          pwsh -NoProfile -ExecutionPolicy Bypass -File ./setup_proxy.ps1
+#          Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/0ba5bc1d44bea5e4ff6ab80b8b1a7be5/raw/setup_proxy.ps1" -OutFile "setup_proxy.ps1"
+          Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/ce712028d848171ef946e9d7dd753198/raw/setup_xray.ps1" -OutFile "setup_proxy.ps1"
+        pwsh -NoProfile -ExecutionPolicy Bypass -File ./setup_proxy.ps1
           
       - name: 🚀 运行续期脚本
         env:
