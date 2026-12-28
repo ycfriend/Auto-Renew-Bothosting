@@ -27,6 +27,7 @@ jobs:
           seleniumbase install chromedriver
 
       - name: 设置代理 (xray)
+        continue-on-error: true
         shell: pwsh
         env:
           NODE_LINK: ${{ secrets.NODE_LINK }}
