@@ -32,9 +32,10 @@ jobs:
         env:
           NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
-          Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/0ba5bc1d44bea5e4ff6ab80b8b1a7be5/raw/setup_proxy.ps1" -OutFile "setup_proxy.ps1"
+          $ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+          Invoke-WebRequest -Uri "https://githubusercontent.com" -OutFile "setup_proxy.ps1"
           pwsh -NoProfile -ExecutionPolicy Bypass -File ./setup_proxy.ps1
-
+          
       - name: 🚀 运行续期脚本
         env:
           EMAIL: ${{ secrets.EMAIL }}
