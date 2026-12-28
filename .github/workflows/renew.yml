@@ -28,20 +28,23 @@ jobs:
 
       - name: 设置代理 (xray)
         shell: pwsh
+        env:
+          NODE_LINK: ${{ secrets.NODE_LINK }}
         run: |
           $ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
           Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/ce712028d848171ef946e9d7dd753198/raw/setup_xray.ps1?ts=$ts" -OutFile "setup_proxy.ps1"
           .\setup_proxy.ps1
           if ($LASTEXITCODE -ne 0) { throw "setup_proxy.ps1 failed with exit code $LASTEXITCODE" }
 
-      - name: ⚙ 设置代理 (sing-box)
-        continue-on-error: true
-        shell: pwsh
-        env:
-          NODE_LINK: ${{ secrets.NODE_LINK }}
-        run: |
-          $ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-          Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/ce712028d848171ef946e9d7dd753198/raw/setup_xray.ps1" -OutFile "setup_proxy.ps1"          
+#      - name: ⚙ 设置代理 (sing-box)
+#        continue-on-error: true
+#        shell: pwsh
+#        env:
+#          NODE_LINK: ${{ secrets.NODE_LINK }}
+#        run: |
+#          $ts = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+#          Invoke-WebRequest -Uri "https://gist.githubusercontent.com/ycfriend/ce712028d848171ef946e9d7dd753198/raw/setup_xray.ps1" -OutFile "setup_proxy.ps1"          
+ 
       - name: 🚀 运行续期脚本
         env:
           EMAIL: ${{ secrets.EMAIL }}
